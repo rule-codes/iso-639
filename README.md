@@ -1,6 +1,6 @@
 # iso-639
 
-Use this package when you need to validate, store or convert language codes: ISO 639-1 two-letter codes such as `en` and ISO 639-2 three-letter codes such as `eng`. Start from `` ISO.`639`.Alpha2 `` or `` ISO.`639`.Alpha3 `` when you know which form you have, and from `` ISO.`639`.LanguageCode `` when the input could be either. For script codes use swift-iso-15924, and for country codes use swift-iso-3166.
+Use this package when you need to validate, store or convert language codes: ISO 639-1 two-letter codes such as `en` and ISO 639-2 three-letter codes such as `eng`. Start from `` ISO.`639`.Alpha2 `` or `` ISO.`639`.Alpha3 `` when you know which form you have, and from `` ISO.`639`.LanguageCode `` when the input could be either. For script codes use iso-15924, and for country codes use iso-3166.
 
 ## Laws
 
