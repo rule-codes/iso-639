@@ -7,12 +7,12 @@
     extension Allocations {
         @Test
         func `ISO 639 Alpha2 init from a string makes no allocation`() {
-            Self.record("ISO.`639`.Alpha2.init(_:)", expected: 0) { do { Benchmark.consume(try ISO.`639`.Alpha2("en")) } catch {} }
+            Self.record("ISO.`639`.Alpha2.init(_: some StringProtocol)", expected: 0) { do { Benchmark.consume(try ISO.`639`.Alpha2("en")) } catch {} }
         }
 
         @Test
         func `ISO 639 Alpha2 init from an Alpha3 makes no allocation`() {
-            Self.record("ISO.`639`.Alpha2.init(_:)", expected: 0) { Benchmark.consume(ISO.`639`.Alpha2(ISO.`639`.Alpha3.eng)) }
+            Self.record("ISO.`639`.Alpha2.init(_: ISO.`639`.Alpha3)", expected: 0) { Benchmark.consume(ISO.`639`.Alpha2(ISO.`639`.Alpha3.eng)) }
         }
 
         @Test
@@ -31,12 +31,12 @@
 
         @Test
         func `ISO 639 Alpha3 init from a string makes no allocation`() {
-            Self.record("ISO.`639`.Alpha3.init(_:)", expected: 0) { do { Benchmark.consume(try ISO.`639`.Alpha3("eng")) } catch {} }
+            Self.record("ISO.`639`.Alpha3.init(_: some StringProtocol)", expected: 0) { do { Benchmark.consume(try ISO.`639`.Alpha3("eng")) } catch {} }
         }
 
         @Test
         func `ISO 639 Alpha3 init from an Alpha2 makes no allocation`() {
-            Self.record("ISO.`639`.Alpha3.init(_:)", expected: 0) { Benchmark.consume(ISO.`639`.Alpha3(ISO.`639`.Alpha2.en)) }
+            Self.record("ISO.`639`.Alpha3.init(_: ISO.`639`.Alpha2)", expected: 0) { Benchmark.consume(ISO.`639`.Alpha3(ISO.`639`.Alpha2.en)) }
         }
 
         @Test
