@@ -8,3 +8,5 @@ extension ISO.`639`.Alpha3 {
         case invalidAlpha3Code(String)
     }
 }
+
+extension ISO.`639`.Alpha3.Error: Swift.Hashable {}

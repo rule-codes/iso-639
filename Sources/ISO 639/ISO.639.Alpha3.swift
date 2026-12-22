@@ -71,7 +71,7 @@ extension ISO.`639`.Alpha3 {
     public init(_ alpha2: ISO.`639`.Alpha2) {
 
         guard let alpha3 = ISO.`639`.alpha2ToAlpha3[alpha2] else {
-            preconditionFailure("ISO 639 Alpha-2 mapping is incomplete")
+            preconditionFailure()
         }
         self = alpha3
     }
