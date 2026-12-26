@@ -8,30 +8,13 @@ extension ISO.`639` {
         public let value: String
 
         public init(_ value: some StringProtocol) throws(Error) {
-            guard value.allSatisfy({ $0.isASCII }) else {
-                throw Alpha3.Error.invalidCharacters(String(value))
-            }
-
-            let normalized = value.lowercased()
-
-            guard normalized.count == 3 else {
-                throw Alpha3.Error.invalidCodeLength(normalized.count)
-            }
-
-            guard normalized.allSatisfy({ $0.ascii.isLetter }) else {
-                throw Alpha3.Error.invalidCharacters(normalized)
-            }
-
-            if let terminology = ISO.`639`.bibliographicToTerminology[normalized] {
-                self = terminology
-                return
-            }
-
-            guard Self.validCodes.contains(normalized) else {
-                throw Alpha3.Error.invalidAlpha3Code(normalized)
-            }
-
-            self.value = normalized
+            let code = try Self.knownCodes.member(
+                value,
+                cased: { $0.lowercased() },
+                where: { $0.ascii.isLetter },
+                else: Error.init
+            )
+            self = ISO.`639`.bibliographicToTerminology[code] ?? Self(unchecked: code)
         }
     }
 }
@@ -45,6 +28,8 @@ extension ISO.`639`.Alpha3 {
     internal static let validCodes: Set<String> = {
         Set(allCases.map { $0.value })
     }()
+
+    internal static let knownCodes: Set<String> = validCodes.union(ISO.`639`.bibliographicToTerminology.keys)
 }
 
 extension ISO.`639`.Alpha3: CustomStringConvertible {

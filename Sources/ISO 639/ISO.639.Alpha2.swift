@@ -8,25 +8,12 @@ extension ISO.`639` {
         public let value: String
 
         public init(_ value: some StringProtocol) throws(Error) {
-            guard value.allSatisfy({ $0.isASCII }) else {
-                throw Alpha2.Error.invalidCharacters(String(value))
-            }
-
-            let normalized = value.lowercased()
-
-            guard normalized.count == 2 else {
-                throw Alpha2.Error.invalidCodeLength(normalized.count)
-            }
-
-            guard normalized.allSatisfy({ $0.ascii.isLetter }) else {
-                throw Alpha2.Error.invalidCharacters(normalized)
-            }
-
-            guard Self.validCodes.contains(normalized) else {
-                throw Alpha2.Error.invalidAlpha2Code(normalized)
-            }
-
-            self.value = normalized
+            self.value = try Self.validCodes.member(
+                value,
+                cased: { $0.lowercased() },
+                where: { $0.ascii.isLetter },
+                else: Error.init
+            )
         }
     }
 }
