@@ -39,11 +39,7 @@ extension ISO.`639`.LanguageCode {
                 let alpha3 = ISO.`639`.Alpha3(alpha2)
                 self.init(alpha2: alpha2, alpha3: alpha3)
             } catch {
-                switch error {
-                case .invalidCodeLength(let n): throw .invalidCodeLength(n)
-                case .invalidCharacters(let s): throw .invalidCharacters(s)
-                case .invalidAlpha2Code(let s): throw .invalidAlpha2Code(s)
-                }
+                throw ISO.`639`.Error(error)
             }
 
         case 3:
@@ -54,11 +50,7 @@ extension ISO.`639`.LanguageCode {
                 let alpha2 = ISO.`639`.Alpha2(alpha3)
                 self.init(alpha2: alpha2, alpha3: alpha3)
             } catch {
-                switch error {
-                case .invalidCodeLength(let n): throw .invalidCodeLength(n)
-                case .invalidCharacters(let s): throw .invalidCharacters(s)
-                case .invalidAlpha3Code(let s): throw .invalidAlpha3Code(s)
-                }
+                throw ISO.`639`.Error(error)
             }
 
         default:

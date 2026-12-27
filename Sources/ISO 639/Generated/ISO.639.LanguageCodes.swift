@@ -189,9 +189,7 @@ extension ISO.`639` {
         .zu: .zul,
     ]
 
-    internal static let alpha3ToAlpha2: [Alpha3: Alpha2] = {
-        Dictionary(uniqueKeysWithValues: alpha2ToAlpha3.map { ($1, $0) })
-    }()
+    internal static let alpha3ToAlpha2: [Alpha3: Alpha2] = alpha2ToAlpha3.inverted()
 
     internal static let bibliographicToTerminology: [String: Alpha3] = [
         "alb": .sqi,

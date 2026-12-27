@@ -378,6 +378,27 @@ extension `ISO639 Tests` {
             }
 
             @Test
+            func `LanguageCode: Invalid characters in a code of either length`() {
+                #expect(throws: ISO.`639`.Error.invalidCharacters("e1")) {
+                    try ISO.`639`.LanguageCode("E1")
+                }
+
+                #expect(throws: ISO.`639`.Error.invalidCharacters("en1")) {
+                    try ISO.`639`.LanguageCode("EN1")
+                }
+            }
+
+            @Test
+            func `Error: a refusal by either alphabet keeps its case and value`() {
+                #expect(ISO.`639`.Error(ISO.`639`.Alpha2.Error.invalidCodeLength(1)) == .invalidCodeLength(1))
+                #expect(ISO.`639`.Error(ISO.`639`.Alpha2.Error.invalidCharacters("e1")) == .invalidCharacters("e1"))
+                #expect(ISO.`639`.Error(ISO.`639`.Alpha2.Error.invalidAlpha2Code("zz")) == .invalidAlpha2Code("zz"))
+                #expect(ISO.`639`.Error(ISO.`639`.Alpha3.Error.invalidCodeLength(4)) == .invalidCodeLength(4))
+                #expect(ISO.`639`.Error(ISO.`639`.Alpha3.Error.invalidCharacters("en1")) == .invalidCharacters("en1"))
+                #expect(ISO.`639`.Error(ISO.`639`.Alpha3.Error.invalidAlpha3Code("zzz")) == .invalidAlpha3Code("zzz"))
+            }
+
+            @Test
             func `Edge: Empty string`() {
                 #expect(throws: ISO.`639`.Error.invalidCodeLength(0)) {
                     try ISO.`639`.LanguageCode("")

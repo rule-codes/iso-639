@@ -1,0 +1,16 @@
+[
+  {
+    "place": "Sources/ISO 639/ISO.639.Alpha3.swift init precondition",
+    "digest": "d1abe5138fcc0a89-f80b18a41daaa001",
+    "claim": "safe",
+    "reason": "The guard's else never runs: ISO.639.alpha2ToAlpha3 has an entry for every Alpha2 there is. An Alpha2 comes only from the static members, which are the 183 of allCases, or from init(_: some StringProtocol), which takes only members of validCodes, made from allCases; and the literal alpha2ToAlpha3 names each of those 183 as a key.",
+    "writer": 9830
+  },
+  {
+    "place": "Sources/ISO 639/ISO.639.Alpha3.swift ISO.`639`.Alpha3.init unrun",
+    "digest": "2e116f1ab47e974d",
+    "claim": "unreachable",
+    "reason": "No Alpha2 lacks an entry in ISO.639.alpha2ToAlpha3: init(_: some StringProtocol) takes only members of Alpha2.validCodes, made from Alpha2.allCases, the static members are the same 183, and the table names each as a key. A dictionary lookup gives an optional, so the compiler asks for the else.",
+    "writer": 9830
+  }
+]
