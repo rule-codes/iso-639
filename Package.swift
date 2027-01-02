@@ -14,7 +14,11 @@ let package = Package(
     products: [
         .library(name: "ISO 639", targets: ["ISO 639"])
     ],
+    traits: [
+        .trait(name: "Coder", description: "The codes as coder's Textual, which states their text for every format")
+    ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/coder", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-publications", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/standard-library-extensions",
@@ -35,12 +39,14 @@ let package = Package(
                     package: "standard-library-extensions"
                 ),
                 .product(name: "ASCII", package: "ascii"),
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
             ]
         ),
         .testTarget(
             name: "ISO 639 Tests",
             dependencies: [
-                .target(name: "ISO 639")
+                .target(name: "ISO 639"),
+                .product(name: "Coder", package: "coder", condition: .when(traits: ["Coder"])),
             ]
         ),
     ],
